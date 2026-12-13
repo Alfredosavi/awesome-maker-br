@@ -26,12 +26,15 @@ items.forEach((item, index) => {
     return;
   }
   const requiredFields = ['nome', 'url', 'categoria'];
+  if (item.categoria === 'Grupos') requiredFields.push('plataforma');
   if (process.env.INDICACAO_PENDENTE !== 'true') requiredFields.push('adicionado_em');
   for (const key of requiredFields) {
     if (typeof item[key] !== 'string' || !item[key].trim()) fail(`${key} é obrigatório e deve ser texto.`);
   }
   const fields = Object.hasOwn(templates, item.categoria) ? templates[item.categoria] : null;
   if (!fields) fail('categoria desconhecida.');
+  if (item.categoria === 'Grupos' && typeof item.plataforma === 'string' && item.plataforma.trim() && !['Facebook', 'Telegram', 'Discord', 'WhatsApp', 'Outra'].includes(item.plataforma)) fail('plataforma deve ser Facebook, Telegram, Discord, WhatsApp ou Outra.');
+  if (item.categoria === 'Grupos' && item.plataforma_outra && item.plataforma !== 'Outra') fail('outra plataforma só pode ser informada quando a plataforma for Outra.');
   if (typeof item.nome === 'string' && item.nome.trim()) {
     const key = `${item.categoria}\n${chaveNome(item.nome)}`;
     if (nomes.has(key)) fail('Nome duplicado na mesma categoria.');

@@ -1,8 +1,7 @@
 // Campos opcionais são omitidos da interface quando não preenchidos.
 const commonFields = {
   descricao: "Descrição",
-  assuntos: "Assuntos (separados por vírgula)",
-  idioma: "Idioma",
+  assuntos: "Principais assuntos (separados por vírgula)",
   verificado_em: "Última revisão",
 };
 
@@ -16,24 +15,23 @@ const locationFields = {
 const templates = {
   "Lojas nacionais": {
     ...commonFields,
-    ...locationFields,
     modalidade: "Modalidade (online ou física)",
-    especialidades: "Especialidades",
-    entrega: "Informações de entrega",
+    ...locationFields,
   },
   "Lojas internacionais": {
     ...commonFields,
+    idioma: "Idioma",
     pais: "País",
     modalidade: "Modalidade",
-    especialidades: "Especialidades",
-    entrega: "Informações de entrega",
   },
-  "Sites e blogs": { ...commonFields, nivel: "Nível de experiência" },
-  "Canais no YouTube": { ...commonFields, nivel: "Nível de experiência" },
+  "Sites e blogs": { ...commonFields, idioma: "Idioma", nivel: "Nível de experiência" },
+  "Canais no YouTube": { ...commonFields, idioma: "Idioma", nivel: "Nível de experiência" },
   Grupos: {
     ...commonFields,
+    idioma: "Idioma",
     plataforma: "Plataforma",
+    plataforma_outra: "Outra plataforma",
     regras: "Informações de participação",
   },
-  Fóruns: { ...commonFields, plataforma: "Plataforma" },
+  Fóruns: { ...commonFields, idioma: "Idioma" },
 };

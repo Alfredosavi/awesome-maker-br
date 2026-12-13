@@ -10,11 +10,9 @@
       "Robótica",
       "ESP32"
     ],
-    "idioma": "Português",
     "regiao": "Sul",
     "local": "SC",
     "modalidade": "Online",
-    "especialidades": "Componentes eletrônicos, sensores e placas de desenvolvimento",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T03:03:44.716Z"
   },
@@ -45,8 +43,6 @@
     ],
     "idioma": "Português",
     "modalidade": "Online",
-    "especialidades": "Eletrônicos, componentes e ferramentas",
-    "entrega": "As condições de entrega variam conforme o produto e o vendedor.",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T03:33:48.107Z"
   },
@@ -61,7 +57,6 @@
       "Programação"
     ],
     "idioma": "Vários idiomas",
-    "plataforma": "Discourse",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T03:34:38.560Z"
   },
