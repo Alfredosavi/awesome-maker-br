@@ -110,5 +110,20 @@
     "modalidade": "Online",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T05:20:47.073Z"
+  },
+  {
+    "nome": "Banggood",
+    "url": "https://www.banggood.com/pt/",
+    "categoria": "Lojas internacionais",
+    "descricao": "Loja internacional de produtos variados, incluindo eletrônicos, ferramentas e acessórios para projetos maker.",
+    "assuntos": [
+      "Eletrônica",
+      "Ferramentas"
+    ],
+    "idioma": "Português e outros idiomas",
+    "pais": "China",
+    "modalidade": "Online",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T05:21:14.606Z"
   }
 ]
