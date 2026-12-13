@@ -337,8 +337,6 @@ function updateSuggestFields() {
     idioma: ['Idioma principal do conteúdo ou atendimento.', 'Ex.: Português'],
     regiao: ['Região onde o recurso está localizado. Use “Não se aplica” quando não houver uma região específica.'],
     local: ['Selecione a unidade federativa.'],
-    cidade: ['Cidade onde o recurso está localizado.', 'Ex.: Campinas'],
-    endereco: ['Informe o endereço público do local, se disponível.', 'Ex.: Rua das Oficinas, 123'],
     pais: ['País de origem ou localização da loja.', 'Ex.: Estados Unidos'],
     modalidade: ['Informe como as pessoas podem acessar o recurso.', 'Ex.: Visitas mediante agendamento'],
     nivel: ['Nível de experiência para o qual o conteúdo é indicado.'],
@@ -347,7 +345,6 @@ function updateSuggestFields() {
     regras: ['Como participar ou onde consultar as regras.', 'Ex.: Entrada sujeita à aprovação']
   };
 
-  let locationRow;
   for (const [key, label] of Object.entries(
     templates[suggestCategory.value] || {},
   )) {
@@ -384,16 +381,7 @@ function updateSuggestFields() {
       input.setAttribute("aria-describedby", help.id);
       wrapper.append(help);
     }
-    if (key === "local") {
-      locationRow = document.createElement("div");
-      locationRow.className = "location-row";
-      suggestFields.append(locationRow);
-    }
-    if ((key === "local" || key === "cidade") && locationRow) {
-      locationRow.append(wrapper);
-    } else {
-      suggestFields.append(wrapper);
-    }
+    suggestFields.append(wrapper);
     if (key === "plataforma_outra") {
       const platform = suggestFields.querySelector('[name="plataforma"]');
       const updateOtherPlatform = () => {

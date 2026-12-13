@@ -403,14 +403,6 @@ dialog dd {
 dialog form label {
   margin-top: 14px;
 }
-.location-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 12px;
-}
-@media (max-width: 480px) {
-  .location-row { grid-template-columns: 1fr; }
-}
 dialog fieldset {
   border: 1px solid #dce8de;
   background: #fafcf9;

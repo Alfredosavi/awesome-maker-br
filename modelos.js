@@ -8,8 +8,6 @@ const commonFields = {
 const locationFields = {
   regiao: "Região",
   local: "Estado",
-  cidade: "Cidade",
-  endereco: "Endereço",
 };
 
 const templates = {
