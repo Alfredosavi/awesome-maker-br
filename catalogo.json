@@ -1011,5 +1011,21 @@
     "nivel": "Todos os níveis",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T21:48:42.778Z"
+  },
+  {
+    "nome": "Canal XProjetos",
+    "url": "https://www.youtube.com/@xprojetos",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal de projetos e criações caseiras que combina eletrônica, elétrica, mecânica e robótica.",
+    "assuntos": [
+      "Eletrônica",
+      "Robótica",
+      "Projetos maker",
+      "DIY"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:49:20.177Z"
   }
 ]
