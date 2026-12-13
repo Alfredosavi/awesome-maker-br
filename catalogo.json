@@ -994,5 +994,22 @@
     "nivel": "Todos os níveis",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T21:48:04.368Z"
+  },
+  {
+    "nome": "Brincando com Ideias",
+    "url": "https://youtube.com/@brincandocomideias",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal com aulas e projetos de eletrônica e programação, abordando Arduino, ESP32, Raspberry Pi e automação.",
+    "assuntos": [
+      "Eletrônica",
+      "Programação",
+      "Arduino",
+      "ESP32",
+      "Automação"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:48:42.778Z"
   }
 ]
