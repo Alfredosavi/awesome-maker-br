@@ -379,5 +379,540 @@
     "modalidade": "Online",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T05:26:09.942Z"
+  },
+  {
+    "nome": "1s and 0s",
+    "url": "https://www.youtube.com/@1sand0s32",
+    "categoria": "Canais no YouTube",
+    "descricao": "Vídeos educativos sobre engenharia de software e hardware, usando STM32, ESP32, FPGA, Windows e Linux, além da integração entre sistemas e periféricos.",
+    "assuntos": [
+      "Sistemas embarcados",
+      "STM32",
+      "ESP32",
+      "FPGA"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Altium Academy",
+    "url": "https://www.youtube.com/@AltiumAcademy",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos educativos sobre projeto de placas de circuito impresso, desde conceitos básicos até técnicas avançadas.",
+    "assuntos": [
+      "Eletrônica",
+      "PCB"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Atividade Maker | Router CNC",
+    "url": "https://www.youtube.com/@AtividadeMaker",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos sobre projeto, montagem e programação de máquinas CNC, incluindo routers e equipamentos de corte a plasma e laser.",
+    "assuntos": [
+      "CNC",
+      "Projetos maker",
+      "DIY"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Ben Eater",
+    "url": "https://www.youtube.com/@BenEater",
+    "categoria": "Canais no YouTube",
+    "descricao": "Tutoriais sobre eletrônica, arquitetura de computadores, redes e outros assuntos técnicos.",
+    "assuntos": [
+      "Eletrônica",
+      "Computação",
+      "Redes"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Core Electronics",
+    "url": "https://www.youtube.com/@Core-Electronics",
+    "categoria": "Canais no YouTube",
+    "descricao": "Projetos e conteúdos maker com Arduino, Raspberry Pi, Internet das Coisas, impressão 3D e outras tecnologias.",
+    "assuntos": [
+      "Arduino",
+      "Raspberry Pi",
+      "IoT",
+      "Impressão 3D"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "DigiKey",
+    "url": "https://www.youtube.com/@digikey",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal da distribuidora DigiKey, com conteúdos relacionados a componentes eletrônicos e tecnologias para projetos.",
+    "assuntos": [
+      "Eletrônica",
+      "Componentes"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Avançado",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "DroneBot Workshop",
+    "url": "https://www.youtube.com/@Dronebotworkshop",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos sobre o funcionamento e o uso de Arduino, Raspberry Pi, ESP32, sensores e outros componentes em projetos.",
+    "assuntos": [
+      "Arduino",
+      "Raspberry Pi",
+      "ESP32",
+      "Eletrônica"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "EEVblog",
+    "url": "https://www.youtube.com/@EEVblog",
+    "categoria": "Canais no YouTube",
+    "descricao": "Videoblog de Dave Jones sobre engenharia eletrônica, voltado a profissionais, entusiastas e makers.",
+    "assuntos": [
+      "Eletrônica",
+      "Engenharia Eletrônica"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "ElectroBUFF",
+    "url": "https://www.youtube.com/@ELECTROBUFF",
+    "categoria": "Canais no YouTube",
+    "descricao": "Ideias, projetos e tutoriais relacionados à engenharia elétrica e eletrônica.",
+    "assuntos": [
+      "Eletrônica",
+      "Engenharia Elétrica"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Electrolab",
+    "url": "https://www.youtube.com/@Electrolab-Eletronica",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos sobre eletrônica e tecnologia, incluindo análises, videoaulas, radioamadorismo, testes e medições.",
+    "assuntos": [
+      "Eletrônica",
+      "Radioamadorismo",
+      "Medição"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Electronic Projects Stefano91ste",
+    "url": "https://www.youtube.com/@Stefano91ste",
+    "categoria": "Canais no YouTube",
+    "descricao": "Projetos e experimentos de eletrônica com diagramas, placas de circuito impresso e explicações.",
+    "assuntos": [
+      "Eletrônica",
+      "PCB",
+      "Projetos maker"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Electronoobs",
+    "url": "https://www.youtube.com/@ELECTRONOOBS",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos sobre eletrônica, projetos caseiros, impressão 3D e placas de circuito impresso.",
+    "assuntos": [
+      "Eletrônica",
+      "Impressão 3D",
+      "PCB"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Eletro Makers Brasil",
+    "url": "https://www.youtube.com/@EletroMakersBrasil",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos de eletrônica orientados pela cultura maker e pelo faça você mesmo.",
+    "assuntos": [
+      "Eletrônica",
+      "Projetos maker",
+      "DIY"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Eletrônica e Tecnologia",
+    "url": "https://www.youtube.com/@EletronicaeTecnologia",
+    "categoria": "Canais no YouTube",
+    "descricao": "Vídeos para entusiastas de programação, tecnologia e eletrônica básica, com foco na troca de conhecimentos.",
+    "assuntos": [
+      "Eletrônica",
+      "Programação"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Eletrônica Geral",
+    "url": "https://www.youtube.com/@EltGeral",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos educativos sobre eletrônica e suas aplicações em sistemas e dispositivos do cotidiano.",
+    "assuntos": [
+      "Eletrônica",
+      "Eletrônica de potência",
+      "Conversores"
+    ],
+    "idioma": "Português",
+    "nivel": "Avançado",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Eng. Wagner Rambo",
+    "url": "https://www.youtube.com/@EngWagnerRambo",
+    "categoria": "Canais no YouTube",
+    "descricao": "Vídeos sobre eletrônica e bastidores do canal WR Kits, apresentados pelo engenheiro Wagner Rambo.",
+    "assuntos": [
+      "Eletrônica"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Engenharia entendida - Eng. DhanuzioAA",
+    "url": "https://www.youtube.com/@Engenhariaentendida",
+    "categoria": "Canais no YouTube",
+    "descricao": "Projetos e ideias de eletrônica, automação, engenharia e Arduino.",
+    "assuntos": [
+      "Eletrônica",
+      "Automação",
+      "Arduino"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Fernando K",
+    "url": "https://www.youtube.com/@FernandoKoyanagi",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos sobre eletrônica, programação e tecnologias para projetos com microcontroladores.",
+    "assuntos": [
+      "Eletrônica",
+      "Programação",
+      "Sistemas embarcados"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "FunBots",
+    "url": "https://www.youtube.com/@FunBots",
+    "categoria": "Canais no YouTube",
+    "descricao": "Vídeos sobre construção de robôs, eletrônica e programação.",
+    "assuntos": [
+      "Robótica",
+      "Eletrônica",
+      "Programação"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "LB Tecnologia",
+    "url": "https://www.youtube.com/@LuizBitencourt",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal com conteúdos sobre eletrônica, programação e comandos elétricos.",
+    "assuntos": [
+      "Eletrônica",
+      "Programação",
+      "Comandos elétricos"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "GreatScott!",
+    "url": "https://www.youtube.com/@greatscottlab",
+    "categoria": "Canais no YouTube",
+    "descricao": "Tutoriais, projetos e demonstrações práticas de eletrônica.",
+    "assuntos": [
+      "Eletrônica",
+      "Projetos maker"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "GV ensino",
+    "url": "https://www.youtube.com/@GVensino",
+    "categoria": "Canais no YouTube",
+    "descricao": "Videoaulas sobre eletrônica, elétrica, programação, matemática e informática.",
+    "assuntos": [
+      "Eletrônica",
+      "Programação",
+      "Informática"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Instituto NCB Newton C Braga",
+    "url": "https://www.youtube.com/@InstitutoNCBNewtonCBraga",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal dedicado ao ensino e à divulgação de tecnologia para entusiastas e professores.",
+    "assuntos": [
+      "Eletrônica",
+      "Tecnologia"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "JV Eletrônica",
+    "url": "https://www.youtube.com/@jveletronica",
+    "categoria": "Canais no YouTube",
+    "descricao": "Experiências e projetos caseiros baseados em conhecimentos de eletrônica.",
+    "assuntos": [
+      "Eletrônica",
+      "Projetos maker"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Manual Maker Brasil",
+    "url": "https://www.youtube.com/@ManualMakerBrasil",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos práticos sobre eletrônica, Speeduino, impressoras 3D e máquinas CNC.",
+    "assuntos": [
+      "Eletrônica",
+      "Impressão 3D",
+      "CNC"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Marlon Nardi",
+    "url": "https://www.youtube.com/@MarlonNardi",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos práticos de eletrônica, programação e impressão 3D para criação de projetos.",
+    "assuntos": [
+      "Eletrônica",
+      "Programação",
+      "Impressão 3D",
+      "DIY"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "O Código da Eletrônica",
+    "url": "https://www.youtube.com/@fpfrimer",
+    "categoria": "Canais no YouTube",
+    "descricao": "Tutoriais e videoaulas sobre programação e eletrônica analógica e digital.",
+    "assuntos": [
+      "Eletrônica",
+      "Programação",
+      "STM32",
+      "VHDL"
+    ],
+    "idioma": "Português",
+    "nivel": "Avançado",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Ouroboros Sistemas Embarcados | Embedded Education",
+    "url": "https://www.youtube.com/@ouroboros.education",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos educacionais sobre sistemas embarcados, microcontroladores e eletrônica.",
+    "assuntos": [
+      "Sistemas embarcados",
+      "Microcontroladores",
+      "Eletrônica"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Phil’s Lab",
+    "url": "https://www.youtube.com/@PhilsLab",
+    "categoria": "Canais no YouTube",
+    "descricao": "Projetos de eletrônica analógica e digital, placas de circuito impresso, sistemas de controle e processamento digital de sinais.",
+    "assuntos": [
+      "Eletrônica",
+      "PCB",
+      "Processamento de sinais"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Avançado",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Professor Vargas",
+    "url": "https://www.youtube.com/@ProfessorVargas",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal dedicado ao ensino de eletrônica analógica e digital.",
+    "assuntos": [
+      "Eletrônica",
+      "Conversores",
+      "Amplificadores"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Raspberry Pi",
+    "url": "https://www.youtube.com/@raspberrypi",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal oficial com conteúdos sobre Raspberry Pi.",
+    "assuntos": [
+      "Raspberry Pi"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "RBtech",
+    "url": "https://www.youtube.com/@RBtechinfo",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos sobre hardware, desenvolvimento web, programação, IoT e Arduino.",
+    "assuntos": [
+      "Hardware",
+      "Programação",
+      "IoT",
+      "Arduino"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Robert Feranec",
+    "url": "https://www.youtube.com/@RobertFeranec",
+    "categoria": "Canais no YouTube",
+    "descricao": "Vídeos sobre eletrônica, layout de PCB, projeto de placas e circuitos de alta velocidade.",
+    "assuntos": [
+      "Eletrônica",
+      "PCB"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Avançado",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Rodrigo Maximiano Antunes de Almeida",
+    "url": "https://www.youtube.com/@rodrigomax",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos sobre sistemas embarcados, microcontroladores, eletrônica e computação.",
+    "assuntos": [
+      "Sistemas embarcados",
+      "Microcontroladores",
+      "Eletrônica"
+    ],
+    "idioma": "Português",
+    "nivel": "Avançado",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Useful Electronics",
+    "url": "https://www.youtube.com/@usefulelectronics",
+    "categoria": "Canais no YouTube",
+    "descricao": "Projetos de eletrônica e sistemas embarcados com STM32, ESP32 e desenvolvimento de placas de circuito impresso.",
+    "assuntos": [
+      "Sistemas embarcados",
+      "STM32",
+      "ESP32",
+      "PCB"
+    ],
+    "idioma": "Inglês",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "Valdemar Gomes",
+    "url": "https://www.youtube.com/@valdemar_gomes",
+    "categoria": "Canais no YouTube",
+    "descricao": "Conteúdos sobre eletrônica, reparos, projetos faça você mesmo e energia solar.",
+    "assuntos": [
+      "Eletrônica",
+      "Reparos",
+      "DIY",
+      "Energia solar"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "",
+    "adicionado_em": "2026-12-13T06:42:51.466Z"
   }
 ]
