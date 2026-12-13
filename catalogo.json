@@ -1044,5 +1044,24 @@
     "nivel": "Todos os níveis",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T21:49:53.680Z"
+  },
+  {
+    "nome": "Blog Maker Hero",
+    "url": "https://www.makerhero.com/blog/",
+    "categoria": "Sites e blogs",
+    "descricao": "Blog com tutoriais, artigos e projetos sobre eletrônica, Arduino, Raspberry Pi, robótica e impressão 3D.",
+    "assuntos": [
+      "Eletrônica",
+      "Arduino",
+      "Raspberry Pi",
+      "Robótica",
+      "Impressão 3D",
+      "IoT",
+      "Projetos"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:50:23.284Z"
   }
 ]
