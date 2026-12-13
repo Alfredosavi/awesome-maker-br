@@ -1,0 +1,38 @@
+name: Atualizar indicações integradas
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  issues: write
+  pull-requests: read
+
+jobs:
+  atualizar:
+    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == github.event.repository.default_branch && github.event.pull_request.head.ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Atualizar status das issues vinculadas
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const section = (pr.body || '').match(/<!-- indicacoes:inicio -->([\s\S]*?)<!-- indicacoes:fim -->/);
+            if (!section) return;
+            const numbers = [...new Set([...section[1].matchAll(/^Closes #(\d+)$/gm)].map(m => Number(m[1])))];
+            if (!numbers.length) return;
+            try { await github.rest.issues.getLabel({ owner, repo, name: 'concluido' }); }
+            catch (e) { if (e.status !== 404) throw e; try { await github.rest.issues.createLabel({ owner, repo, name: 'concluido', color: '0e8a16' }); } catch (error) { if (error.status !== 422) throw error; } }
+            for (const issue_number of numbers) {
+              const issue = await github.rest.issues.get({ owner, repo, issue_number });
+              if (issue.data.pull_request || !issue.data.labels.some(label => label.name === 'em-teste')) continue;
+              await github.rest.issues.removeLabel({ owner, repo, issue_number, name: 'em-teste' });
+              await github.rest.issues.addLabels({ owner, repo, issue_number, labels: ['concluido'] });
+              const marker = '<!-- andamento-indicacao-aprovada -->';
+              const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+              const previous = comments.find(c => c.user.type === 'Bot' && c.body.startsWith(marker));
+              const body = `${marker}\n### ✅ Indicação integrada\n\nA indicação foi integrada à branch padrão pelo [pull request #${pr.number}](${pr.html_url}). Isso não garante que o site já esteja publicado; confira o Pages separadamente.`;
+              if (previous) await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+              else await github.rest.issues.createComment({ owner, repo, issue_number, body });

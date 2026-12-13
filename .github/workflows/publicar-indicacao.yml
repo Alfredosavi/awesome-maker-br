@@ -1,0 +1,163 @@
+name: Preparar indicação aprovada
+
+on:
+  issues:
+    types: [labeled]
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: catalogo-publicacao
+  cancel-in-progress: false
+
+jobs:
+  selecionar:
+    if: github.event_name != 'issues' || github.event.label.name == 'aprovado'
+    runs-on: ubuntu-latest
+    outputs:
+      issue: ${{ steps.selecao.outputs.result }}
+    steps:
+      - name: Selecionar indicação pendente
+        id: selecao
+        uses: actions/github-script@v8
+        with:
+          result-encoding: string
+          script: |
+            const { owner, repo } = context.repo;
+            if (context.eventName === 'issues') return String(context.issue.number);
+            const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: 'aprovado', sort: 'created', direction: 'asc', per_page: 100 });
+            const pending = issues.find(issue => !issue.pull_request && issue.title.startsWith('Sugestão:') && !issue.labels.some(label => ['em-teste', 'falha-automacao', 'concluido'].includes(label.name)));
+            return pending ? String(pending.number) : '';
+  publicar:
+    needs: selecionar
+    if: needs.selecionar.outputs.issue != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter dados atuais da issue
+        uses: actions/github-script@v8
+        env:
+          ISSUE_NUMBER: ${{ needs.selecionar.outputs.issue }}
+        with:
+          script: |
+            const fs = require('fs');
+            const issue_number = Number(process.env.ISSUE_NUMBER);
+            const { data: issue } = await github.rest.issues.get({ ...context.repo, issue_number });
+            if (issue.state !== 'open' || !issue.labels.some(label => label.name === 'aprovado')) throw new Error('A issue já não está aberta e aprovada.');
+            fs.writeFileSync(`${process.env.RUNNER_TEMP}/indicacao-event.json`, JSON.stringify({ issue, repository: context.payload.repository }));
+      - name: Informar início na issue
+        uses: actions/github-script@v8
+        env:
+          ISSUE_NUMBER: ${{ needs.selecionar.outputs.issue }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = Number(process.env.ISSUE_NUMBER);
+            const marker = '<!-- andamento-indicacao-aprovada -->';
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const body = `${marker}\n### ⏳ Processando aprovação\n\nA indicação está sendo revalidada para inclusão na branch de testes. [Acompanhar execução](${run}).`;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const previous = comments.find(c => c.user.type === 'Bot' && c.body.startsWith(marker));
+            if (previous) await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Atualizar branches para comparação
+        run: git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+      - name: Revalidar indicação antes da aprovação
+        env:
+          BLOCK_ON_ERROR: 'true'
+          INDICACAO_EVENT_PATH: ${{ runner.temp }}/indicacao-event.json
+        run: node scripts/verificar-indicacao.cjs
+      - name: Preservar validadores da branch padrão
+        run: cp -R scripts "$RUNNER_TEMP/catalogo-scripts"
+      - name: Preparar branch de testes
+        run: |
+          if git ls-remote --exit-code --heads origin develop > /dev/null; then
+            git fetch origin develop
+            git checkout -B develop FETCH_HEAD
+          else
+            git checkout -b develop
+          fi
+      - name: Preparar indicação da issue
+        env:
+          INDICACAO_EVENT_PATH: ${{ runner.temp }}/indicacao-event.json
+        run: node "$RUNNER_TEMP/catalogo-scripts/publicar-indicacao.cjs"
+      - name: Validar catálogo
+        run: node "$RUNNER_TEMP/catalogo-scripts/validar-catalogo.cjs"
+      - name: Salvar na branch de testes
+        env:
+          ISSUE_NUMBER: ${{ needs.selecionar.outputs.issue }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalogo.json
+          git commit -m "Adiciona indicação #${ISSUE_NUMBER}"
+          git push origin HEAD:develop
+      - name: Abrir pull request para revisão
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          existing=$(gh pr list --base "$DEFAULT_BRANCH" --head develop --state open --json number --jq '.[0].number // empty')
+          if [ -z "$existing" ]; then
+            gh pr create --base "$DEFAULT_BRANCH" --head develop --title "Revisar alterações do catálogo" --body "Indicações aprovadas aguardam testes e revisão. Após validar, integre este pull request para publicar. As issues permanecem abertas para acompanhamento."
+          else
+            echo "Pull request #$existing já está aberto."
+          fi
+          pr_url=$(gh pr view develop --json url --jq .url)
+          echo "url=$pr_url" >> "$GITHUB_OUTPUT"
+          pr_number=$(gh pr view develop --json number --jq .number)
+          echo "number=$pr_number" >> "$GITHUB_OUTPUT"
+      - name: Vincular issue ao pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          ISSUE_NUMBER: ${{ needs.selecionar.outputs.issue }}
+        run: node "$RUNNER_TEMP/catalogo-scripts/vincular-issue.cjs"
+      - name: Informar resultado na issue
+        if: always()
+        uses: actions/github-script@v8
+        env:
+          RESULTADO: ${{ job.status }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          ISSUE_NUMBER: ${{ needs.selecionar.outputs.issue }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = Number(process.env.ISSUE_NUMBER);
+            const marker = '<!-- andamento-indicacao-aprovada -->';
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const success = process.env.RESULTADO === 'success';
+            const state = success ? 'em-teste' : 'falha-automacao';
+            const other = success ? 'falha-automacao' : 'em-teste';
+            try { await github.rest.issues.getLabel({ owner, repo, name: state }); }
+            catch (error) {
+              if (error.status !== 404) throw error;
+              try { await github.rest.issues.createLabel({ owner, repo, name: state, color: success ? '1d76db' : 'd73a4a' }); }
+              catch (e) { if (e.status !== 422) throw e; }
+            }
+            const labels = await github.paginate(github.rest.issues.listLabelsOnIssue, { owner, repo, issue_number });
+            if (labels.some(label => label.name === other)) await github.rest.issues.removeLabel({ owner, repo, issue_number, name: other });
+            if (!labels.some(label => label.name === state)) await github.rest.issues.addLabels({ owner, repo, issue_number, labels: [state] });
+            const details = success
+              ? `✅ A indicação foi incluída na branch \`develop\` e aguarda testes e revisão no [pull request](${process.env.PR_URL}). Ela ainda não foi publicada no site.`
+              : `⚠️ A preparação não foi concluída. [Consulte os detalhes da execução](${run}). Antes de tentar novamente, confira se a indicação já entrou na \`develop\`: uma falha pode ocorrer depois do commit.`;
+            const body = `${marker}\n### Resultado da aprovação\n\n${details}\n\n[Ver execução](${run}) · A issue permanece aberta para acompanhamento.`;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const previous = comments.find(c => c.user.type === 'Bot' && c.body.startsWith(marker));
+            if (previous) await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });

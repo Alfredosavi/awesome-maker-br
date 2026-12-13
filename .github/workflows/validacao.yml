@@ -1,0 +1,29 @@
+name: Validar catálogo
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verificar sintaxe JavaScript
+        run: |
+          node --check app.js
+          node --check config.js
+          node --check modelos.js
+          node --check scripts/validar-catalogo.cjs
+          node --check scripts/publicar-indicacao.cjs
+          node --check scripts/catalogo-util.cjs
+          node --check scripts/verificar-indicacao.cjs
+          node --check scripts/vincular-issue.cjs
+      - name: Validar dados do catálogo
+        run: node scripts/validar-catalogo.cjs

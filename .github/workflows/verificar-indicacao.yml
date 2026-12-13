@@ -1,0 +1,60 @@
+name: Verificar indicação
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: verificacao-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    if: startsWith(github.event.issue.title, 'Sugestão:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Atualizar branches para comparação
+        run: git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+      - name: Verificar dados e duplicatas
+        run: node scripts/verificar-indicacao.cjs
+      - name: Atualizar resultado na issue
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs');
+            const result = JSON.parse(fs.readFileSync('resultado-indicacao.json', 'utf8'));
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const labels = ['dados-invalidos', 'possivel-duplicata', 'aguardando-revisao'];
+            const colors = { 'dados-invalidos': 'd73a4a', 'possivel-duplicata': 'fbca04', 'aguardando-revisao': '0e8a16' };
+            for (const name of labels) {
+              try { await github.rest.issues.getLabel({ owner, repo, name }); }
+              catch (error) { if (error.status !== 404) throw error; try { await github.rest.issues.createLabel({ owner, repo, name, color: colors[name] }); } catch (e) { if (e.status !== 422) throw e; } }
+            }
+            const current = await github.paginate(github.rest.issues.listLabelsOnIssue, { owner, repo, issue_number });
+            let approvalRemoved = false;
+            if (context.payload.action === 'edited' && context.payload.changes?.body && current.some(label => label.name === 'aprovado') && !current.some(label => label.name === 'em-teste')) {
+              await github.rest.issues.removeLabel({ owner, repo, issue_number, name: 'aprovado' });
+              approvalRemoved = true;
+            }
+            for (const label of current) {
+              if (labels.includes(label.name) && label.name !== result.status) await github.rest.issues.removeLabel({ owner, repo, issue_number, name: label.name });
+            }
+            if (!current.some(label => label.name === result.status)) await github.rest.issues.addLabels({ owner, repo, issue_number, labels: [result.status] });
+            const marker = '<!-- resultado-verificacao-catalogo -->';
+            const body = `${marker}\n### Conferência automática: ${result.status}\n\n${result.mensagem}\n\n${approvalRemoved ? 'O conteúdo foi editado; a aprovação anterior foi removida. Revise novamente antes de aplicar `aprovado`.\n\n' : ''}Esta conferência não substitui a revisão humana. A validação será repetida ao aprovar.`;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find(comment => comment.user.type === 'Bot' && comment.body.startsWith(marker));
+            if (existing) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
