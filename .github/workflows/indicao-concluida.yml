@@ -1,7 +1,7 @@
 name: Atualizar indicações integradas
 
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
 
 permissions:
