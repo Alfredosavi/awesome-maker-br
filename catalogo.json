@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "nome": "Maker Hero",
+    "url": "https://www.makerhero.com/",
+    "categoria": "Lojas nacionais",
+    "descricao": "Loja de componentes eletrônicos, placas de desenvolvimento e produtos para projetos.",
+    "assuntos": [
+      "Eletrônica",
+      "Arduino",
+      "Robótica",
+      "ESP32"
+    ],
+    "idioma": "Português",
+    "regiao": "Sul",
+    "local": "SC",
+    "modalidade": "Online",
+    "especialidades": "Componentes eletrônicos, sensores e placas de desenvolvimento",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T03:03:44.716Z"
+  }
+]
