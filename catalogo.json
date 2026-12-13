@@ -32,5 +32,22 @@
     "nivel": "Todos os níveis",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T03:33:11.683Z"
+  },
+  {
+    "nome": "AliExpress",
+    "url": "https://pt.aliexpress.com/",
+    "categoria": "Lojas internacionais",
+    "descricao": "Marketplace internacional com produtos de diversos vendedores, incluindo componentes eletrônicos, ferramentas e itens para projetos maker.",
+    "assuntos": [
+      "Eletrônica",
+      "Ferramentas",
+      "Componentes"
+    ],
+    "idioma": "Português",
+    "modalidade": "Online",
+    "especialidades": "Eletrônicos, componentes e ferramentas",
+    "entrega": "As condições de entrega variam conforme o produto e o vendedor.",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T03:33:48.107Z"
   }
 ]
