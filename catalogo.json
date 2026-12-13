@@ -49,5 +49,20 @@
     "entrega": "As condições de entrega variam conforme o produto e o vendedor.",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T03:33:48.107Z"
+  },
+  {
+    "nome": "Arduino Forum",
+    "url": "https://forum.arduino.cc/",
+    "categoria": "Fóruns",
+    "descricao": "Fórum da comunidade Arduino para discutir projetos, programação, placas e duvidas técnicas.",
+    "assuntos": [
+      "Arduino",
+      "Eletrônica",
+      "Programação"
+    ],
+    "idioma": "Vários idiomas",
+    "plataforma": "Discourse",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T03:34:38.560Z"
   }
 ]
