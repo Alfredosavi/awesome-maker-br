@@ -84,14 +84,6 @@ function showDetails(item) {
   }
 
   content.append(list);
-  if (item.categoria === "Espaços maker" && item.endereco) {
-    const map = document.createElement("a");
-    map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([item.endereco, item.cidade, item.local].filter(Boolean).join(", "))}`;
-    map.target = "_blank";
-    map.rel = "noopener noreferrer";
-    map.textContent = "Ver endereço no mapa ↗";
-    content.append(map);
-  }
   detailsDialog.showModal();
 }
 
@@ -223,7 +215,6 @@ function render() {
       "Lojas internacionais": "Loja internacional",
       Grupos: "Grupo",
       Fóruns: "Fórum",
-      "Espaços maker": "Espaço maker",
     };
     tag.textContent = labels[item.categoria] || item.categoria;
     tag.dataset.category = item.categoria;
@@ -346,16 +337,12 @@ function updateSuggestFields() {
     idioma: ['Idioma principal do conteúdo ou atendimento.', 'Ex.: Português'],
     regiao: ['Região onde o recurso está localizado. Use “Não se aplica” quando não houver uma região específica.'],
     local: ['Selecione a unidade federativa.'],
-    cidade: ['Cidade onde o recurso está localizado.', 'Ex.: Campinas'],
-    endereco: ['Informe o endereço público do local, se disponível.', 'Ex.: Rua das Oficinas, 123'],
     pais: ['País de origem ou localização da loja.', 'Ex.: Estados Unidos'],
     modalidade: ['Informe como as pessoas podem acessar o recurso.', 'Ex.: Visitas mediante agendamento'],
-    especialidades: ['Produtos ou áreas em que a loja se destaca.', 'Ex.: Sensores e placas de desenvolvimento'],
-    entrega: ['Detalhes conhecidos sobre a entrega; evite promessas não verificadas.', 'Ex.: Consulte as regiões atendidas no site'],
     nivel: ['Nível de experiência para o qual o conteúdo é indicado.'],
-    plataforma: ['Onde a comunidade ou fórum está disponível.', 'Ex.: Fórum próprio'],
-    regras: ['Como participar ou onde consultar as regras.', 'Ex.: Entrada sujeita à aprovação'],
-    servicos: ['Atividades ou equipamentos disponíveis no espaço.', 'Ex.: Impressão 3D e corte a laser']
+    plataforma: ['Escolha onde o grupo está disponível.'],
+    plataforma_outra: ['Informe o nome da plataforma, se desejar.', 'Ex.: Matrix'],
+    regras: ['Como participar ou onde consultar as regras.', 'Ex.: Entrada sujeita à aprovação']
   };
 
   for (const [key, label] of Object.entries(
@@ -364,7 +351,7 @@ function updateSuggestFields() {
     if (key === "verificado_em") continue;
     const fieldLabel = document.createElement("label");
     fieldLabel.htmlFor = `field-${key}`;
-    fieldLabel.textContent = label;
+    fieldLabel.textContent = key === "plataforma" ? `${label} *` : label;
     const choices = options[key];
     const input = document.createElement(
       choices ? "select" : key === "descricao" ? "textarea" : "input",
@@ -372,19 +359,38 @@ function updateSuggestFields() {
     input.id = `field-${key}`;
     input.name = key;
     if (choices) {
-      input.append(new Option("Não informado", ""));
+      const placeholder = new Option(key === "plataforma" ? "Selecione uma plataforma" : "Não informado", "");
+      if (key === "plataforma") {
+        placeholder.disabled = true;
+        input.required = true;
+      }
+      input.append(placeholder);
       choices.forEach((choice) => input.append(new Option(choice, choice)));
+      if (key === "plataforma") input.value = "";
     }
     const hint = hints[key];
     if (hint && hint[1] && !choices) input.placeholder = hint[1];
     if (previous[key]) input.value = previous[key];
-    suggestFields.append(fieldLabel, input);
+    const wrapper = document.createElement("div");
+    wrapper.className = "suggest-field";
+    wrapper.append(fieldLabel, input);
     if (hint) {
       const help = document.createElement("small");
       help.id = `help-${key}`;
       help.textContent = hint[0];
       input.setAttribute("aria-describedby", help.id);
-      suggestFields.append(help);
+      wrapper.append(help);
+    }
+    suggestFields.append(wrapper);
+    if (key === "plataforma_outra") {
+      const platform = suggestFields.querySelector('[name="plataforma"]');
+      const updateOtherPlatform = () => {
+        const show = platform.value === "Outra";
+        wrapper.hidden = !show;
+        input.disabled = !show;
+      };
+      platform.addEventListener("change", updateOtherPlatform);
+      updateOtherPlatform();
     }
   }
 }
@@ -429,6 +435,7 @@ document.querySelector("#suggest-form").addEventListener("submit", (event) => {
   const name = document.querySelector("#suggest-name").value.trim();
   const item = { nome: name, url: url.href, categoria: suggestCategory.value };
   suggestFields.querySelectorAll("input, textarea, select").forEach((input) => {
+    if (input.disabled) return;
     const value = input.value.trim();
     if (value)
       item[input.name] =
