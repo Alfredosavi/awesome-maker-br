@@ -914,5 +914,171 @@
     "nivel": "Todos os níveis",
     "verificado_em": "",
     "adicionado_em": "2026-12-13T06:42:51.466Z"
+  },
+  {
+    "nome": "BR-Arduino",
+    "url": "https://br-arduino.org/",
+    "categoria": "Sites e blogs",
+    "descricao": "Blog com artigos, experiencias e projetos sobre eletrônica, Arduino e outras plataformas para makers.",
+    "assuntos": [
+      "Eletrônica",
+      "Arduino",
+      "Projetos maker"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:45:43.745Z"
+  },
+  {
+    "nome": "Fernando K Tecnologia",
+    "url": "https://www.fernandok.com/",
+    "categoria": "Sites e blogs",
+    "descricao": "Blog de Fernando Koyanagi com projetos e tutoriais sobre eletrônica, programação e dispositivos conectados.",
+    "assuntos": [
+      "Eletrônica",
+      "Programação",
+      "Arduino",
+      "ESP32",
+      "IoT"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:46:16.652Z"
+  },
+  {
+    "nome": "FritzenLab",
+    "url": "https://fritzenlab.com.br/",
+    "categoria": "Sites e blogs",
+    "descricao": "Blog com artigos e projetos sobre eletrônica e sistemas embarcados, incluindo microcontroladores, sensores e ESP32.",
+    "assuntos": [
+      "Eletrônica",
+      "Sistemas embarcados",
+      "Microcontroladores",
+      "ESP32"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:46:46.487Z"
+  },
+  {
+    "nome": "Portal Vida de Silício",
+    "url": "https://portal.vidadesilicio.com.br/",
+    "categoria": "Sites e blogs",
+    "descricao": "Portal com tutoriais e materiais sobre eletrônica, robótica, Arduino, ESP32 e componentes para projetos.",
+    "assuntos": [
+      "Eletrônica",
+      "Robótica",
+      "Arduino",
+      "ESP32"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:47:26.655Z"
+  },
+  {
+    "nome": "Tudo sob controle",
+    "url": "https://tudosobcontroledotnet.wordpress.com/",
+    "categoria": "Sites e blogs",
+    "descricao": "Blog sobre engenharia e cultura maker, com projetos e artigos de eletrônica, robótica e impressão 3D.",
+    "assuntos": [
+      "Eletrônica",
+      "Robótica",
+      "Impressão 3D",
+      "Projetos maker"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:48:04.368Z"
+  },
+  {
+    "nome": "Brincando com Ideias",
+    "url": "https://youtube.com/@brincandocomideias",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal com aulas e projetos de eletrônica e programação, abordando Arduino, ESP32, Raspberry Pi e automação.",
+    "assuntos": [
+      "Eletrônica",
+      "Programação",
+      "Arduino",
+      "ESP32",
+      "Automação"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:48:42.778Z"
+  },
+  {
+    "nome": "Canal XProjetos",
+    "url": "https://www.youtube.com/@xprojetos",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal de projetos e criações caseiras que combina eletrônica, elétrica, mecânica e robótica.",
+    "assuntos": [
+      "Eletrônica",
+      "Robótica",
+      "Projetos maker",
+      "DIY"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:49:20.177Z"
+  },
+  {
+    "nome": "Internet e Coisas",
+    "url": "https://youtube.com/@internetecoisas",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal sobre Internet das Coisas, eletrônica e programação, com projetos usando Arduino, ESP32 e ESP8266.",
+    "assuntos": [
+      "IoT",
+      "Eletrônica",
+      "Programação",
+      "Arduino",
+      "ESP32"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:49:53.680Z"
+  },
+  {
+    "nome": "Blog Maker Hero",
+    "url": "https://www.makerhero.com/blog/",
+    "categoria": "Sites e blogs",
+    "descricao": "Blog com tutoriais, artigos e projetos sobre eletrônica, Arduino, Raspberry Pi, robótica e impressão 3D.",
+    "assuntos": [
+      "Eletrônica",
+      "Arduino",
+      "Raspberry Pi",
+      "Robótica",
+      "Impressão 3D",
+      "IoT",
+      "Projetos"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:50:23.284Z"
+  },
+  {
+    "nome": "Blog AutoCore Robótica",
+    "url": "https://autocorerobotica.blog.br/",
+    "categoria": "Sites e blogs",
+    "descricao": "Blog com tutoriais e projetos de eletrônica e robótica, incluindo conteúdos sobre Arduino, ESP32, sensores e impressão 3D.",
+    "assuntos": [
+      "Eletrônica",
+      "Robótica",
+      "Arduino",
+      "ESP32",
+      "Impressão 3D"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:51:58.529Z"
   }
 ]
