@@ -17,5 +17,67 @@
     "especialidades": "Componentes eletrônicos, sensores e placas de desenvolvimento",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T03:03:44.716Z"
+  },
+  {
+    "nome": "WR Kits",
+    "url": "https://youtube.com/@canalwrkits",
+    "categoria": "Canais no YouTube",
+    "descricao": "Dedicado à ciência e tecnologia, com ênfase em Engenharia Eletrônica, Robótica e Programação.",
+    "assuntos": [
+      "Engenharia Eletrônica",
+      "Robótica",
+      "Programação"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T03:33:11.683Z"
+  },
+  {
+    "nome": "AliExpress",
+    "url": "https://pt.aliexpress.com/",
+    "categoria": "Lojas internacionais",
+    "descricao": "Marketplace internacional com produtos de diversos vendedores, incluindo componentes eletrônicos, ferramentas e itens para projetos maker.",
+    "assuntos": [
+      "Eletrônica",
+      "Ferramentas",
+      "Componentes"
+    ],
+    "idioma": "Português",
+    "modalidade": "Online",
+    "especialidades": "Eletrônicos, componentes e ferramentas",
+    "entrega": "As condições de entrega variam conforme o produto e o vendedor.",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T03:33:48.107Z"
+  },
+  {
+    "nome": "Arduino Forum",
+    "url": "https://forum.arduino.cc/",
+    "categoria": "Fóruns",
+    "descricao": "Fórum da comunidade Arduino para discutir projetos, programação, placas e duvidas técnicas.",
+    "assuntos": [
+      "Arduino",
+      "Eletrônica",
+      "Programação"
+    ],
+    "idioma": "Vários idiomas",
+    "plataforma": "Discourse",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T03:34:38.560Z"
+  },
+  {
+    "nome": "Embarcados",
+    "url": "https://embarcados.com.br/",
+    "categoria": "Sites e blogs",
+    "descricao": "Portal com artigos e outros conteúdos sobre sistemas embarcados, eletrônica e Internet das Coisas.",
+    "assuntos": [
+      "Sistemas embarcados",
+      "Eletrônica",
+      "IoT"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T03:35:19.784Z"
   }
 ]
