@@ -1027,5 +1027,22 @@
     "nivel": "Todos os níveis",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T21:49:20.177Z"
+  },
+  {
+    "nome": "Internet e Coisas",
+    "url": "https://youtube.com/@internetecoisas",
+    "categoria": "Canais no YouTube",
+    "descricao": "Canal sobre Internet das Coisas, eletrônica e programação, com projetos usando Arduino, ESP32 e ESP8266.",
+    "assuntos": [
+      "IoT",
+      "Eletrônica",
+      "Programação",
+      "Arduino",
+      "ESP32"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:49:53.680Z"
   }
 ]
