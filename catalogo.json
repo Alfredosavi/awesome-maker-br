@@ -962,5 +962,21 @@
     "nivel": "Todos os níveis",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T21:46:46.487Z"
+  },
+  {
+    "nome": "Portal Vida de Silício",
+    "url": "https://portal.vidadesilicio.com.br/",
+    "categoria": "Sites e blogs",
+    "descricao": "Portal com tutoriais e materiais sobre eletrônica, robótica, Arduino, ESP32 e componentes para projetos.",
+    "assuntos": [
+      "Eletrônica",
+      "Robótica",
+      "Arduino",
+      "ESP32"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:47:26.655Z"
   }
 ]
