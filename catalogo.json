@@ -174,5 +174,20 @@
     "modalidade": "Online",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T05:25:35.900Z"
+  },
+  {
+    "nome": "Mouser Electronics",
+    "url": "https://br.mouser.com/",
+    "categoria": "Lojas internacionais",
+    "descricao": "Distribuidora internacional de componentes eletrônicos e semicondutores de diversos fabricantes.",
+    "assuntos": [
+      "Eletrônica",
+      "Componentes"
+    ],
+    "idioma": "Português e outros idiomas",
+    "pais": "Estados Unidos",
+    "modalidade": "Online",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T05:26:09.942Z"
   }
 ]
