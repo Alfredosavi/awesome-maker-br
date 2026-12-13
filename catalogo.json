@@ -946,5 +946,21 @@
     "nivel": "Todos os níveis",
     "verificado_em": "2026-12-13",
     "adicionado_em": "2026-12-13T21:46:16.652Z"
+  },
+  {
+    "nome": "FritzenLab",
+    "url": "https://fritzenlab.com.br/",
+    "categoria": "Sites e blogs",
+    "descricao": "Blog com artigos e projetos sobre eletrônica e sistemas embarcados, incluindo microcontroladores, sensores e ESP32.",
+    "assuntos": [
+      "Eletrônica",
+      "Sistemas embarcados",
+      "Microcontroladores",
+      "ESP32"
+    ],
+    "idioma": "Português",
+    "nivel": "Todos os níveis",
+    "verificado_em": "2026-12-13",
+    "adicionado_em": "2026-12-13T21:46:46.487Z"
   }
 ]
