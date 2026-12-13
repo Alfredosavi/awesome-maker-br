@@ -36,10 +36,4 @@ const templates = {
     regras: "Informações de participação",
   },
   Fóruns: { ...commonFields, plataforma: "Plataforma" },
-  "Espaços maker": {
-    ...commonFields,
-    ...locationFields,
-    servicos: "Serviços oferecidos",
-    modalidade: "Horários e acesso",
-  },
 };

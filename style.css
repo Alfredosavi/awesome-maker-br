@@ -261,10 +261,6 @@ dialog form button {
   background: #f1eaff;
   color: #69419a;
 }
-.category-tag[data-category="Espaços maker"] {
-  background: #fff1d9;
-  color: #875918;
-}
 .card a {
   color: #16714e;
   text-decoration: none;

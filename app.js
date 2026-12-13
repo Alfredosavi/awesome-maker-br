@@ -84,14 +84,6 @@ function showDetails(item) {
   }
 
   content.append(list);
-  if (item.categoria === "Espaços maker" && item.endereco) {
-    const map = document.createElement("a");
-    map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([item.endereco, item.cidade, item.local].filter(Boolean).join(", "))}`;
-    map.target = "_blank";
-    map.rel = "noopener noreferrer";
-    map.textContent = "Ver endereço no mapa ↗";
-    content.append(map);
-  }
   detailsDialog.showModal();
 }
 
@@ -223,7 +215,6 @@ function render() {
       "Lojas internacionais": "Loja internacional",
       Grupos: "Grupo",
       Fóruns: "Fórum",
-      "Espaços maker": "Espaço maker",
     };
     tag.textContent = labels[item.categoria] || item.categoria;
     tag.dataset.category = item.categoria;
@@ -354,8 +345,7 @@ function updateSuggestFields() {
     entrega: ['Detalhes conhecidos sobre a entrega; evite promessas não verificadas.', 'Ex.: Consulte as regiões atendidas no site'],
     nivel: ['Nível de experiência para o qual o conteúdo é indicado.'],
     plataforma: ['Onde a comunidade ou fórum está disponível.', 'Ex.: Fórum próprio'],
-    regras: ['Como participar ou onde consultar as regras.', 'Ex.: Entrada sujeita à aprovação'],
-    servicos: ['Atividades ou equipamentos disponíveis no espaço.', 'Ex.: Impressão 3D e corte a laser']
+    regras: ['Como participar ou onde consultar as regras.', 'Ex.: Entrada sujeita à aprovação']
   };
 
   for (const [key, label] of Object.entries(
