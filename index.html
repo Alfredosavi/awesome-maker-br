@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Encontre lojas, canais e comunidades para makers no Brasil."
+    />
+    <title>Makers Brasil — Catálogo maker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="config.js" defer></script>
+    <script src="modelos.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <p class="eyebrow">UM PROJETO FEITO PELA COMUNIDADE</p>
+        <h1>Makers <span>Brasil</span></h1>
+        <p class="intro">
+          Um catálogo de lojas, conteúdos, comunidades e espaços para makers no
+          Brasil.
+        </p>
+        <a class="contribute" id="contribute-link" hidden
+          >Como contribuir <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main class="container">
+      <section class="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPLORE O CATÁLOGO</p>
+            <h2 id="catalog-title">Encontre seu próximo recurso</h2>
+          </div>
+          <p>Encontre recursos por categoria ou assunto.</p>
+        </div>
+        <p class="notice">
+          <strong>⚠ Atenção antes de acessar ou comprar</strong><br />As
+          indicações são revisadas, mas sites e informações podem mudar. Confira
+          o endereço, a reputação do fornecedor e as condições de compra. A
+          equipe do Makers Brasil não se responsabiliza por golpes, problemas
+          com pagamentos ou entregas, nem por outros prejuízos decorrentes do
+          uso dos recursos listados.
+        </p>
+        <div class="filters">
+          <div class="field search">
+            <label for="search">Buscar</label
+            ><input
+              id="search"
+              type="search"
+              placeholder="Nome, região ou plataforma..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="field">
+            <label for="category">Categoria</label
+            ><select id="category">
+              <option value="">Todas as categorias</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="subject">Assunto</label
+            ><select id="subject">
+              <option value="">Todos os assuntos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort">Ordenar por</label
+            ><select id="sort">
+              <option value="nome-asc">Nome (A–Z)</option>
+              <option value="nome-desc">Nome (Z–A)</option>
+              <option value="data-desc">Adições mais recentes</option>
+              <option value="data-asc">Adições mais antigas</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar">
+          <label
+            ><input id="favorites-only" type="checkbox" /> Apenas
+            favoritos</label
+          >
+          <button id="suggest" type="button" disabled>
+            Indicar para o catálogo
+          </button>
+        </div>
+        <p class="hint">
+          Favoritos são salvos apenas neste navegador. Os filtros por assunto
+          dependem da classificação dos recursos.
+        </p>
+        <p id="status" class="status" role="status" aria-live="polite">
+          Carregando catálogo...
+        </p>
+        <div id="results" class="grid"></div>
+      </section>
+    </main>
+    <dialog id="details-dialog">
+      <div class="dialog-heading">
+        <h2 id="details-title">Detalhes</h2>
+        <button type="button" class="close-dialog" aria-label="Fechar detalhes">
+          ×
+        </button>
+      </div>
+      <div id="details-content"></div>
+    </dialog>
+    <dialog id="suggest-dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="dialog-eyebrow">CONTRIBUA COM A COMUNIDADE</p>
+          <h2>Indicar para o catálogo</h2>
+        </div>
+        <button
+          type="button"
+          class="close-dialog"
+          aria-label="Fechar formulário"
+        >
+          ×
+        </button>
+      </div>
+      <p class="suggest-intro">
+        Conhece uma loja, canal ou comunidade que pode ajudar outros makers?
+        Compartilhe com a gente.
+      </p>
+      <p class="review-note">
+        <strong>Antes de entrar no catálogo</strong><br />Cada indicação passa
+        por uma revisão.
+      </p>
+      <form id="suggest-form">
+        <fieldset>
+          <legend>Informações principais</legend>
+          <p class="form-help">Todos os campos desta seção são obrigatórios.</p>
+          <label for="suggest-category">Tipo de recurso</label
+          ><select
+            id="suggest-category"
+            required
+            aria-describedby="category-help"
+          >
+            <option value="" selected disabled>
+              Selecione uma categoria
+            </option></select
+          ><small id="category-help"
+            >Escolha o formato que melhor descreve a indicação. Os campos
+            adicionais serão adaptados.</small
+          >
+          <div id="suggest-basic" hidden>
+            <label for="suggest-name">Nome</label
+            ><input
+              id="suggest-name"
+              required
+              maxlength="150"
+              placeholder="Ex.: Oficina Maker Brasil"
+            /><small>Use o nome pelo qual o recurso é conhecido.</small>
+            <label for="suggest-url">Link oficial</label
+            ><input
+              id="suggest-url"
+              type="text"
+              inputmode="url"
+              required
+              placeholder="https://... ou www.exemplo.com.br"
+              aria-describedby="url-help"
+            /><small id="url-help"
+              >Prefira o endereço oficial. Você pode usar um link completo ou
+              começar com www.</small
+            >
+          </div>
+        </fieldset>
+        <div id="suggest-rest" hidden>
+          <fieldset>
+            <legend>Informações adicionais</legend>
+            <p class="form-help">
+              Opcionais: preencha somente o que você souber. Selecione uma
+              categoria para ver os campos disponíveis.
+            </p>
+            <div id="suggest-fields"></div>
+          </fieldset>
+          <p class="submit-note">
+            <strong>O que acontece depois?</strong><br />O GitHub abrirá uma
+            issue para você revisar e enviar. Após aprovação, a indicação será
+            preparada para testes antes de ser publicada. É preciso ter uma
+            conta no GitHub.
+          </p>
+          <button type="submit">Revisar sugestão no GitHub ↗</button>
+        </div>
+      </form>
+    </dialog>
+    <footer>
+      <div class="container footer-content">
+        <span>Feito para makers, por makers.</span
+        ><a class="github-link" id="repository-link" hidden
+          ><img
+            src="https://github.com/favicon.ico"
+            alt=""
+            width="20"
+            height="20"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+          Repositório no GitHub</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>
