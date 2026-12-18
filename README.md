@@ -16,13 +16,13 @@ Encontre lojas, conteúdos e comunidades em um só lugar.
 
 ---
 
-## 📸 Conheça o projeto
+## 📸 Demonstração
 
-<!-- TODO -- IMAGES -->
-
-<!-- ![Página inicial do Makers Brasil](imagens/pagina-inicial.png) -->
-<!-- ![Catálogo em um dispositivo móvel](imagens/catalogo-mobile.png) -->
-<!-- ![Formulário de indicação](imagens/indicar-recurso.png) -->
+<!-- markdownlint-disable MD033 -->
+<p align="center">
+  <img src="assets/demo.gif" width="800" alt="Project demonstration">
+</p>
+<!-- markdownlint-enable MD033 -->
 
 ---
 
